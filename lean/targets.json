@@ -24,6 +24,30 @@
           "value": "最坏情形所需的全邻接新顶点数恰为 $\\left\\lfloor (n-2)^2/8\\right\\rfloor$。对每个 $n\\geq 1$，图 $K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ 都达到该值，因此在同阶二部图中取最大值也得到同一个数，允许不连通。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 1 gives parts 0 and 1 with threshold 0. Zero added vertices correspond to the empty clique.",
+        "correspondence": {
+          "conclusion": "A greatest threshold in the full n-vertex value set is attained by the balanced complete bipartite graph on n vertices.",
+          "correspondence": "The target encodes the positive-order domain, graph polynomial, join equality, least k, greatest value and balanced witness directly.",
+          "definitions": "Section 1, pp. 1–2, supplies finite simple graphs, the join, the Alon–Tarsi number and f(G). Section 5, p. 13, defines F(n).",
+          "hypotheses": "n ≥ 1 and G is a finite simple graph on n vertices. Disconnected and edgeless graphs are included.",
+          "reviewer": "site-review-zmsXeoh69HREguqAk6Pk4qGHakALxjeZfw7p2hWMxjk",
+          "scope": "v1 is the fixed original and v2 has the same Question 9.3. The clipped collapse gap and the paint threshold are distinct questions.",
+          "source_statement": "Sikora, An Alon–Tarsi Analogue of Ohba’s Theorem, arXiv:2611.37757v1, Section 9, Question 9.3, p. 21, asks for equality between the all-graph maximum and the balanced complete bipartite threshold for every positive order."
+        },
+        "dependencies": "The frozen target imports only the three Mathlib modules in its header. The solution imports the TrureTuring module at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "domains": "All finite simple graphs at each positive order, with arbitrary adjacency allowed subject to simplicity.",
+        "evidence": {
+          "audit_sha256": "cc30ebedfff2ad0407abce9faca7ee0997c255692326d404ff99b0a66a9f79e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9090e86f1c48f04d11d6f1ddb6d75dbbb6a1ff1bb3013624c3e6e75c670fed64"
+        },
+        "nonvacuity": "The extremum must belong to the threshold set and the explicit balanced graph has the same least successful k. The original Theorem 1.1 ensures f(G) exists for every graph in the domain.",
+        "preparer": "site-publication-56bf7a97e9ad418a37b773c986575b9b67f17865",
+        "reviewer": "site-review-zmsXeoh69HREguqAk6Pk4qGHakALxjeZfw7p2hWMxjk",
+        "source_sha256": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7",
+        "target_digest": "7545042f7fa3ea22438eb87bd7f5fdba88aa250d52a6a27abab115335e24dfa4"
+      },
       "source": {
         "authors": [
           "Witold Sikora"
@@ -34,7 +58,7 @@
         "revision": "56bf7a97e9ad418a37b773c986575b9b67f17865",
         "sha256": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7545042f7fa3ea22438eb87bd7f5fdba88aa250d52a6a27abab115335e24dfa4"
     }
   }

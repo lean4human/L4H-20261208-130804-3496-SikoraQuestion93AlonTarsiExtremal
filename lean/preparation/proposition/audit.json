@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal quantifier starts at n = 1.",
+      "clause": "graph-domain",
+      "conclusion": "Membership in the value set requires a graph with a verified least successful clique size.",
+      "definitions": "Fintype and SimpleGraph supply finiteness and symmetric loopless adjacency. Every finite graph can be labelled by Fin n. Reordering or relabelling sends the polynomial to the relabelled product up to sign and preserves the chromatic number.",
+      "dependencies": "Mathlib Fintype and SimpleGraph.",
+      "hypotheses": "Positive order forces nonemptiness. Graphs with isolated vertices, edgeless graphs and disconnected graphs are included.",
+      "nonvacuity": "Each order has the graph with no edges on Fin n. The balanced construction also has order n.",
+      "quantifiers": "For each positive natural order n the value set ranges over finite types V and all simple graphs on V of cardinality n.",
+      "scope_and_credit": "Section 1, p. 1. “Throughout, graphs are finite and simple and have at least one vertex.” The domain follows Witold Sikora’s graph convention in both arXiv versions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no vertices, so the k = 0 join is isomorphic to G.",
+      "clause": "clique-join",
+      "conclusion": "The adjacency is exactly the join used in the threshold.",
+      "definitions": "The sum type keeps original and added vertices disjoint. Old adjacency is inherited, cross adjacency is complete, and the added vertices form a loopless clique.",
+      "dependencies": "Mathlib SimpleGraph supplies the adjacency relation and requires its symmetry and irreflexivity, both proved by cases on the sum vertices.",
+      "hypotheses": "The inputs supply a simple G and a natural k.",
+      "nonvacuity": "The four adjacency clauses and the symmetry and looplessness proofs define a graph for every k.",
+      "quantifiers": "For every graph G and natural k, the clauses cover all pairs from V ⊕ Fin k.",
+      "scope_and_credit": "Section 1, p. 1. The k new vertices of G ∨ K_k are “adjacent to each other and to every vertex of G.” This is Sikora’s join definition in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge product is 1. For any nonempty edgeless graph its constant term gives AT = 1.",
+      "clause": "alon-tarsi-number",
+      "conclusion": "IsLeast imposes existence of an admissible coefficient at d and failure of every smaller bound.",
+      "definitions": "The product uses one factor X_u − X_v over the integers for each adjacent pair u < v in the chosen order. Reversing an edge changes this product by a sign and preserves every nonzero coefficient.",
+      "dependencies": "Mathlib MvPolynomial and the order lifted from the finite enumeration. Target.lean lines 28–40 give the full definition.",
+      "hypotheses": "The vertex type is finite. Nonemptiness in the question gives a vertex at which the strict bound excludes t = 0.",
+      "nonvacuity": "Each edge factor is nonzero in the integer polynomial domain since its endpoints differ. The finite product has nonempty support and each supported monomial has a finite exponent bound.",
+      "quantifiers": "The set ranges over natural bounds t and the witness exponent is a finitely supported natural-valued function on V.",
+      "scope_and_credit": "Section 1, p. 1. AT(G) is “the least d such that P_G contains a monomial with nonzero coefficient in which every exponent is at most d − 1.” This is Sikora’s integer graph-polynomial definition for simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty edgeless graph, χ = AT = 1 and k = 0 succeeds.",
+      "clause": "least-join-threshold",
+      "conclusion": "A threshold witness k both satisfies the equality and is at most every other successful j.",
+      "definitions": "Join success asks for an AT value d on G ∨ K_j whose cast to extended naturals equals G.chromaticNumber + j. Finite graphs have finite chromatic number.",
+      "dependencies": "Target.lean lines 42–49 use Mathlib chromaticNumber, the join and the AT predicate.",
+      "hypotheses": "The original domain is finite, simple and nonempty. No condition on chromatic number besides that implied by this domain is imposed.",
+      "nonvacuity": "Theorem 1.1 of the original paper gives a finite upper bound on f(G) for an optimal colouring. The pinned Lean result also proves threshold existence for every graph in the frozen domain.",
+      "quantifiers": "The least successful value is taken over all natural j, including zero.",
+      "scope_and_credit": "Section 1, pp. 1–2. f(G) = min{k ≥ 0 : AT(G ∨ K_k) = χ(G) + k}. Sikora defines f(G) and proves its finiteness in both versions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sizes are 0 and 1 and the graph is edgeless. At n = 2 the graph is K_{1,1}.",
+      "clause": "balanced-witness",
+      "conclusion": "The target checks that the sigma vertex type has n vertices and that this graph has the extremal threshold.",
+      "definitions": "Natural division gives floor(n/2) and ceil(n/2). Complete multipartite adjacency with two indices joins each cross pair and leaves each part independent. Swapping indices gives the author’s order of parts.",
+      "dependencies": "Target.lean lines 56–63 give the sizes and graph. The final proposition explicitly checks its cardinality.",
+      "hypotheses": "Both parts are positive for n ≥ 2. The smaller part is allowed to be empty at n = 1.",
+      "nonvacuity": "The part sizes add to n for both parities.",
+      "quantifiers": "There are two parts indexed by Fin 2 for every n ≥ 1.",
+      "scope_and_credit": "Section 9, Question 9.3, p. 21. The displayed candidate is K_{ceil(n/2),floor(n/2)}. Sikora chose the balanced witness. His Theorem 1.4 computes its threshold for n ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only graph up to relabelling is edgeless and its threshold is zero.",
+      "clause": "extremal-equality",
+      "conclusion": "The proposition is the affirmative equality F(n) = f(K_{ceil(n/2),floor(n/2)}) at every positive order.",
+      "definitions": "IsGreatest asserts membership and an upper bound on every value in the set. The same k must be the least successful clique size of the balanced graph.",
+      "dependencies": "The frozen proposition uses only Mathlib. The independent Lean proof derives a universal upper bound and an attaining graph from the pinned TrureTuring theorem.",
+      "hypotheses": "The original convention includes every graph of order n. The paper’s threshold existence result makes the set a collection of values from every such graph.",
+      "nonvacuity": "Balanced attainment requires an actual threshold witness and a maximum, and excludes any merely asymptotic estimate.",
+      "quantifiers": "One common k is required for every n ≥ 1, with k allowed to depend on n.",
+      "scope_and_credit": "Section 5, p. 13, defines F(n) = max{f(G) : |V(G)| = n}. Section 9, Question 9.3, p. 21, asks whether the balanced graph is exactly extremal for all n. Question 9.3 is due to Witold Sikora. Corollary 5.5 in v1 and Corollary 5.6 in v2 give bounds. The TrureTuring declaration supplies the sharp all-graph result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9090e86f1c48f04d11d6f1ddb6d75dbbb6a1ff1bb3013624c3e6e75c670fed64",
+  "repository": "lean4human/L4H-20261208-130804-3496-SikoraQuestion93AlonTarsiExtremal",
+  "reviewer_operation": "site-review-zmsXeoh69HREguqAk6Pk4qGHakALxjeZfw7p2hWMxjk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 question consists of the single equality at each order, with f and F defined in Sections 1 and 5. Since f(G) exists for all graphs by Theorem 1.1, the greatest threshold predicate over all graphs of order n and attainment by the specified graph express the equality in both directions. The separate formal result gives both the universal upper bound and balanced attainment. The source credits and the v2 corroborating reference were checked against the two fixed texts.",
+  "source_digest": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7",
+  "target_id": "proposition"
+}

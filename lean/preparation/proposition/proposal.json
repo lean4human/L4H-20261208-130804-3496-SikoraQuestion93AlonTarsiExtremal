@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Graphs are finite, simple and nonempty. Disconnected graphs and isolated vertices are allowed.",
+      "id": "graph-domain",
+      "lean_fragment": "∃ (V : Type) (_inst : Fintype V) (G : SimpleGraph V),\n    Fintype.card V = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The join $G\\vee K_k$ adjoins $k$ pairwise adjacent vertices, each adjacent to every vertex of $G$.",
+      "id": "clique-join",
+      "lean_fragment": "| .inl v, .inl w => G.Adj v w\n    | .inl _, .inr _ => True\n    | .inr _, .inl _ => True\n    | .inr i, .inr j => i ≠ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{AT}(H)$ is the least $d$ such that the product of one oriented difference $x_u-x_v$ per edge of $H$ has a nonzero integer coefficient on a monomial with every exponent less than $d$.",
+      "id": "alon-tarsi-number",
+      "lean_fragment": "exact IsLeast {t : ℕ | ∃ a : V →₀ ℕ, (∀ v, a v < t) ∧ P.coeff a ≠ 0} d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f(G)=\\min\\{k\\geq 0:\\operatorname{AT}(G\\vee K_k)=\\chi(G)+k\\}$",
+      "id": "least-join-threshold",
+      "lean_fragment": "IsLeast {j : ℕ | sikoraJoinSuccess G j} k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=1$, the balanced graph has parts of sizes $1$ and $0$.",
+      "id": "balanced-witness",
+      "lean_fragment": "if i = 0 then n / 2 else (n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(n)=\\max\\{f(G):|V(G)|=n\\}$ over all finite simple graphs of order $n$. Is $F(n)=f(K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor})$ for every $n\\geq 1$? In other words, does the balanced complete bipartite graph attain the maximum?",
+      "id": "extremal-equality",
+      "lean_fragment": "∃ k : ℕ, IsGreatest (sikoraThresholdValues n) k ∧ sikoraHasThreshold (sikoraBalancedGraph n) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56bf7a97e9ad418a37b773c986575b9b67f17865",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether the balanced complete bipartite graph attains the maximum across all finite simple graphs of every positive order. The fixed formal solution computes the common value as floor((n−2)²/8).",
+      "credit": "Witold Sikora posed Question 9.3 in arXiv:2611.37757v1, Section 9, p. 21. His Theorem 1.4 computes the threshold of the balanced witness for n ≥ 2 and his Corollary 5.5 bounds the maximum. TrureTuring’s fixed declaration sikora_question_9_3 proves the general sharp result.",
+      "motivation": "Determine which n-vertex graph requires the largest number of universal vertices before its Alon–Tarsi number equals its chromatic number.",
+      "statement": "Let $F(n)=\\max\\{f(G):|V(G)|=n\\}$ over all finite simple graphs of order $n$. Is $F(n)=f(K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor})$ for every $n\\geq 1$? In other words, does the balanced complete bipartite graph attain the maximum?",
+      "title": "Sikora’s Question 9.3 on the extremal Alon–Tarsi join threshold"
+    },
+    "zh": {
+      "contribution": "命题询问对每个正整数 n，平衡完全二部图是否在所有 n 顶点有限简单图中达到最大阈值。固定上游的形式化解答给出共同值 ⌊(n−2)²/8⌋。",
+      "credit": "Witold Sikora 在 arXiv:2611.37757v1 第 9 节第 21 页提出问题 9.3。定理 1.4 给出 n ≥ 2 时平衡图的阈值，推论 5.5 给出最大值的上下界。TrureTuring 的固定声明 sikora_question_9_3 证明了全部图的精确极值。",
+      "motivation": "确定在所有同阶图中，哪一个图需要加入最多的全邻接顶点才能使联结图的 Alon–Tarsi 数达到色数。",
+      "statement": "令 $F(n)=\\max\\{f(G):|V(G)|=n\\}$，其中最大值取遍所有 $n$ 顶点有限简单图。对每个 $n\\geq 1$，是否有 $F(n)=f(K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor})$？也就是说，平衡完全二部图是否达到这个最大值？",
+      "title": "Sikora 问题 9.3：Alon–Tarsi 图联结阈值的极值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130804-3496-SikoraQuestion93AlonTarsiExtremal",
+  "review_scope": {
+    "boundary_cases": "n = 1 gives parts 0 and 1 with threshold 0. Zero added vertices correspond to the empty clique.",
+    "correspondence": {
+      "conclusion": "A greatest threshold in the full n-vertex value set is attained by the balanced complete bipartite graph on n vertices.",
+      "correspondence": "The target encodes the positive-order domain, graph polynomial, join equality, least k, greatest value and balanced witness directly.",
+      "definitions": "Section 1, pp. 1–2, supplies finite simple graphs, the join, the Alon–Tarsi number and f(G). Section 5, p. 13, defines F(n).",
+      "hypotheses": "n ≥ 1 and G is a finite simple graph on n vertices. Disconnected and edgeless graphs are included.",
+      "reviewer": "site-review-zmsXeoh69HREguqAk6Pk4qGHakALxjeZfw7p2hWMxjk",
+      "scope": "v1 is the fixed original and v2 has the same Question 9.3. The clipped collapse gap and the paint threshold are distinct questions.",
+      "source_statement": "Sikora, An Alon–Tarsi Analogue of Ohba’s Theorem, arXiv:2611.37757v1, Section 9, Question 9.3, p. 21, asks for equality between the all-graph maximum and the balanced complete bipartite threshold for every positive order."
+    },
+    "dependencies": "The frozen target imports only the three Mathlib modules in its header. The solution imports the TrureTuring module at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+    "domains": "All finite simple graphs at each positive order, with arbitrary adjacency allowed subject to simplicity.",
+    "nonvacuity": "The extremum must belong to the threshold set and the explicit balanced graph has the same least successful k. The original Theorem 1.1 ensures f(G) exists for every graph in the domain.",
+    "preparer": "site-publication-56bf7a97e9ad418a37b773c986575b9b67f17865",
+    "reviewer": "site-review-zmsXeoh69HREguqAk6Pk4qGHakALxjeZfw7p2hWMxjk",
+    "source_sha256": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7",
+    "target_digest": "7545042f7fa3ea22438eb87bd7f5fdba88aa250d52a6a27abab115335e24dfa4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Sikora"
+    ],
+    "locator": "arXiv:2611.37757v1, §9, Question 9.3, p. 21. See §1, pp. 1–2, for f(G) and §5, p. 13, for F(n).",
+    "path": "README.md",
+    "prior_credit": "Witold Sikora posed Question 9.3 in v1. His Corollary 5.5 bounds the maximum over all graphs, and Theorem 1.4 gives the threshold of the balanced witness for n ≥ 2. The fixed TrureTuring declaration proves the sharp bound for all finite simple graphs and attainment by the balanced graph, including n = 1.",
+    "revision": "56bf7a97e9ad418a37b773c986575b9b67f17865",
+    "sha256": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7"
+  },
+  "source_digest": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7",
+  "sources": {
+    "README.md": {
+      "sha256": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Order.Sigma\n\nopen scoped BigOperators\n\n/-- Add k pairwise adjacent vertices, each adjacent to every old vertex. -/\ndef sikoraCliqueJoin {V : Type} (G : SimpleGraph V) (k : ℕ) :\n    SimpleGraph (V ⊕ Fin k) where\n  Adj\n    | .inl v, .inl w => G.Adj v w\n    | .inl _, .inr _ => True\n    | .inr _, .inl _ => True\n    | .inr i, .inr j => i ≠ j\n  symm.symm := by\n    intro v w h\n    cases v <;> cases w\n    · exact G.adj_symm h\n    · trivial\n    · trivial\n    · exact Ne.symm h\n  loopless.irrefl := by\n    intro v\n    cases v with\n    | inl v => exact G.irrefl\n    | inr i => exact fun h => h rfl\n\n/-- Orient every edge using an enumeration of the finite vertex type. -/\n@[instance_reducible] noncomputable def sikoraVertexOrder (V : Type)\n    [Fintype V] : LinearOrder V :=\n  LinearOrder.lift' (Fintype.equivFin V) (Fintype.equivFin V).injective\n\n/-- The Alon–Tarsi number is the least strict bound on the exponents of a\nmonomial with nonzero integer coefficient in the graph polynomial. -/\ndef sikoraHasAlonTarsiNumber {V : Type} [Fintype V] (G : SimpleGraph V) (d : ℕ) : Prop := by\n  classical\n  letI := sikoraVertexOrder V\n  let edges := Finset.univ.filter fun p : V × V => p.1 < p.2 ∧ G.Adj p.1 p.2\n  let P : MvPolynomial V ℤ := ∏ p ∈ edges, (MvPolynomial.X p.1 - MvPolynomial.X p.2)\n  exact IsLeast {t : ℕ | ∃ a : V →₀ ℕ, (∀ v, a v < t) ∧ P.coeff a ≠ 0} d\n\n/-- Success means that the Alon–Tarsi number of the join equals χ(G) + k. -/\ndef sikoraJoinSuccess {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ d : ℕ, (d : ℕ∞) = G.chromaticNumber + k ∧\n    sikoraHasAlonTarsiNumber (sikoraCliqueJoin G k) d\n\n/-- The least successful clique size is f(G). -/\ndef sikoraHasThreshold {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  IsLeast {j : ℕ | sikoraJoinSuccess G j} k\n\n/-- All threshold values of simple graphs with n vertices. -/\ndef sikoraThresholdValues (n : ℕ) : Set ℕ :=\n  {k | ∃ (V : Type) (_inst : Fintype V) (G : SimpleGraph V),\n    Fintype.card V = n ∧ sikoraHasThreshold G k}\n\n/-- The parts have floor(n/2) and ceil(n/2) vertices, respectively. -/\ndef sikoraPartSize (n : ℕ) (i : Fin 2) : ℕ :=\n  if i = 0 then n / 2 else (n + 1) / 2\n\nabbrev sikoraBalancedVertices (n : ℕ) := (i : Fin 2) × Fin (sikoraPartSize n i)\n\nabbrev sikoraBalancedGraph (n : ℕ) : SimpleGraph (sikoraBalancedVertices n) :=\n  SimpleGraph.completeMultipartiteGraph (fun i => Fin (sikoraPartSize n i))\n\n/-- Sikora, arXiv:2611.37757v1, Question 9.3.\nThe maximum F(n) is attained by the balanced complete bipartite graph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    Fintype.card (sikoraBalancedVertices n) = n ∧\n    ∃ k : ℕ, IsGreatest (sikoraThresholdValues n) k ∧ sikoraHasThreshold (sikoraBalancedGraph n) k\n",
+    "state": "preparing",
+    "target_digest": "7545042f7fa3ea22438eb87bd7f5fdba88aa250d52a6a27abab115335e24dfa4"
+  },
+  "target_id": "proposition"
+}
