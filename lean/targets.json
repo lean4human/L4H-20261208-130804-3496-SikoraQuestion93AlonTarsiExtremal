@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130804-3496-SikoraQuestion93AlonTarsiExtremal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F(n)=\\max\\{f(G):|V(G)|=n\\}$ over all finite simple graphs of order $n$. Is $F(n)=f(K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor})$ for every $n\\geq 1$? In other words, does the balanced complete bipartite graph attain the maximum?",
+          "title": "Sikora’s Question 9.3 on the extremal Alon–Tarsi join threshold",
+          "value": "The exact number of universal vertices needed in the worst case is $\\left\\lfloor (n-2)^2/8\\right\\rfloor$. The graph $K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ attains this value for every $n\\geq 1$, so the maximum over all bipartite graphs of the same order has the same value, including disconnected graphs."
+        },
+        "zh": {
+          "statement": "令 $F(n)=\\max\\{f(G):|V(G)|=n\\}$，其中最大值取遍所有 $n$ 顶点有限简单图。对每个 $n\\geq 1$，是否有 $F(n)=f(K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor})$？也就是说，平衡完全二部图是否达到这个最大值？",
+          "title": "Sikora 问题 9.3：Alon–Tarsi 图联结阈值的极值",
+          "value": "最坏情形所需的全邻接新顶点数恰为 $\\left\\lfloor (n-2)^2/8\\right\\rfloor$。对每个 $n\\geq 1$，图 $K_{\\lceil n/2\\rceil,\\lfloor n/2\\rfloor}$ 都达到该值，因此在同阶二部图中取最大值也得到同一个数，允许不连通。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Witold Sikora"
+        ],
+        "locator": "arXiv:2611.37757v1, §9, Question 9.3, p. 21. See §1, pp. 1–2, for f(G) and §5, p. 13, for F(n).",
+        "path": "README.md",
+        "prior_credit": "Witold Sikora posed Question 9.3 in v1. His Corollary 5.5 bounds the maximum over all graphs, and Theorem 1.4 gives the threshold of the balanced witness for n ≥ 2. The fixed TrureTuring declaration proves the sharp bound for all finite simple graphs and attainment by the balanced graph, including n = 1.",
+        "revision": "56bf7a97e9ad418a37b773c986575b9b67f17865",
+        "sha256": "fd26e70dd711ae549d70c5c259631ed61466fedff8572c66389f9798326c8fc7"
+      },
+      "state": "preparing",
+      "target_digest": "7545042f7fa3ea22438eb87bd7f5fdba88aa250d52a6a27abab115335e24dfa4"
+    }
+  }
 }
